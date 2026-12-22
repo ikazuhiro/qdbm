@@ -536,7 +536,7 @@ int runcsv(int argc, char **argv){
           for(k = 0; cell[k] != '\0'; k++){
             if(cell[k] == '\r' || cell[k] == '\n'){
               printf("<br>");
-              if(cell[k] == '\r' && cell[k] == '\n') k++;
+              if(cell[k] == '\r' && cell[k + 1] == '\n') k++;
             } else {
               switch(cell[k]){
               case '&': printf("&amp;"); break;

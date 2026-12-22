@@ -405,6 +405,8 @@ int runlist(int argc, char **argv){
   top = NULL;
   bot = NULL;
   nstr = NULL;
+  tsiz = 0;
+  bsiz = 0;
   for(i = 2; i < argc; i++){
     if(!name && argv[i][0] == '-'){
       if(!strcmp(argv[i], "-nl")){
