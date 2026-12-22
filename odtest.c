@@ -235,9 +235,10 @@ void pdperror(const char *name){
 
 /* pseudo random number generator */
 int myrand(void){
-  static int cnt = 0;
+  static unsigned int cnt = 0;
   if(cnt == 0) srand(time(NULL));
-  return (rand() * rand() + (rand() >> (sizeof(int) * 4)) + (cnt++)) & INT_MAX;
+  return ((unsigned int)rand() * (unsigned int)rand() +
+	  ((unsigned int)rand() >> (sizeof(int) * 4)) + (cnt++)) & INT_MAX;
 }
 
 
